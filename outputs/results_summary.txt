@@ -1,0 +1,167 @@
+=== DATA AUDIT ===
+Rows: 1825, Columns: 10
+Date range: 2023-01-01 to 2023-12-31
+Missing values per column:
+City                   0
+Date                   0
+PM2.5                  0
+NO2                    0
+O3                     0
+Temperature            0
+Humidity               0
+Hospital_Admissions    0
+Population             0
+Season                 0
+Duplicate rows: 0
+Duplicate City-Date pairs: 0
+
+Season labels differing from month-derived season: 0
+
+=== CLEANING ===
+Negative PM2.5 readings set to missing: 1
+Negative NO2 readings set to missing: 2
+Negative O3 readings set to missing: 3
+Imputed 1 missing PM2.5 values (city-month median)
+Imputed 2 missing NO2 values (city-month median)
+Imputed 3 missing O3 values (city-month median)
+           Variable  Lower fence  Upper fence  Outliers                      Action
+              PM2.5         2.08        28.00        13                      capped
+                NO2         3.35        56.47         6                      capped
+                 O3         3.81        46.13        11                      capped
+        Temperature       -15.40        65.00         0                      capped
+           Humidity        13.58       115.90         0                      capped
+Hospital_Admissions         2.00        26.00        14 kept (genuine surge events)
+
+Mean temperature by season (degrees C):
+Season
+Winter     9.9
+Spring    19.4
+Summer    29.9
+Autumn    40.0
+NOTE: Autumn/Summer means are implausibly high for UK cities; the temperature field appears synthetic or mis-scaled, so conclusions about it need caution.
+
+=== TRANSFORMATION ===
+Pollution Index weights: {'PM2.5': 0.4, 'NO2': 0.35, 'O3': 0.25}
+One-hot columns: ['City_Birmingham', 'City_Glasgow', 'City_Liverpool', 'City_London', 'City_Manchester', 'Season_Autumn', 'Season_Spring', 'Season_Summer', 'Season_Winter']
+      Pollution_Index  Pollution_Index_MinMax  Pollution_Index_Z  Temperature_MinMax  Temperature_Z  Humidity_MinMax  Humidity_Z
+mean           22.754                   0.518              0.000               0.491          0.000            0.495      -0.000
+std             4.380                   0.151              1.000               0.210          1.000            0.290       1.000
+min             7.702                   0.000             -3.437               0.000         -2.337            0.000      -1.709
+max            36.759                   1.000              3.198               1.000          2.419            1.000       1.740
+
+=== DESCRIPTIVE STATISTICS ===
+           Variable   Mean  Median  Mode   Std  Variance   Min    Max  Range    IQR  Skewness
+              PM2.5 15.058  15.050  15.0 4.798    23.020 2.080 28.000 25.920  6.480     0.010
+                NO2 29.873  29.960  26.4 9.755    95.169 3.350 56.470 53.120 13.280    -0.017
+                 O3 25.099  25.120  28.2 7.651    58.545 3.810 46.130 42.320 10.580     0.057
+    Pollution_Index 22.754  22.772  24.1 4.380    19.186 7.702 36.759 29.057  6.031     0.002
+Hospital_Admissions 13.939  14.000  12.0 4.683    21.934 2.000 32.000 30.000  6.000     0.414
+Admissions_per_100k  1.932   1.821   1.5 0.762     0.580 0.310  5.584  5.274  0.934     0.905
+
+Skewness interpretation:
+  PM2.5: 0.010 -> approximately symmetric (essentially no skew)
+  NO2: -0.017 -> approximately symmetric (essentially no skew)
+  O3: 0.057 -> approximately symmetric (essentially no skew)
+  Pollution_Index: 0.002 -> approximately symmetric (essentially no skew)
+  Hospital_Admissions: 0.414 -> approximately symmetric, right (positive) tail
+  Admissions_per_100k: 0.905 -> moderately skewed, right (positive) tail
+
+Means by city:
+             PM2.5     NO2      O3  Pollution_Index  Hospital_Admissions  Admissions_per_100k
+City                                                                                         
+Birmingham  14.903  29.818  25.415           22.751               13.910                1.930
+Glasgow     14.799  30.126  24.996           22.713               13.699                1.915
+Liverpool   15.411  29.306  24.848           22.634               13.671                1.870
+London      15.466  30.720  25.101           23.214               14.504                1.994
+Manchester  14.709  29.396  25.137           22.456               13.910                1.951
+
+Means by season:
+         PM2.5     NO2      O3  Pollution_Index  Hospital_Admissions  Admissions_per_100k
+Season                                                                                   
+Winter  14.849  29.879  25.368           22.739               14.140                1.926
+Spring  15.084  30.268  25.481           22.998               14.222                1.987
+Summer  15.133  28.835  24.649           22.308               13.474                1.882
+Autumn  15.160  30.518  24.903           22.971               13.923                1.933
+
+=== WHO 24-HOUR GUIDELINE EXCEEDANCE (PM2.5 15, NO2 25 ug/m3) ===
+            PM2.5 > 15 (%)  NO2 > 25 (%)
+City                                    
+Birmingham            49.0          69.0
+Glasgow               48.2          66.8
+Liverpool             54.0          68.5
+London                54.5          71.0
+Manchester            47.9          67.1
+All cities            50.7          68.5
+
+Mean admissions on lowest-quartile pollution days: 10.48
+Mean admissions on highest-quartile pollution days: 17.51 (67% higher)
+
+=== T-TESTS: London vs Manchester (Welch) ===
+       Variable  Mean London  Mean Manchester       t      p  Cohen d Significant (0.05)
+          PM2.5      15.4662          14.7090  2.1706 0.0303   0.1607                Yes
+            NO2      30.7198          29.3961  1.8430 0.0657   0.1364                 No
+             O3      25.1010          25.1365 -0.0613 0.9511  -0.0045                 No
+Pollution_Index      23.2137          22.4564  2.3529 0.0189   0.1742                Yes
+
+All city pairs, Pollution Index (Bonferroni alpha = 0.0050):
+                    Pair       t      p  Cohen d Significant (Bonferroni)
+   Birmingham vs Glasgow  0.1191 0.9052   0.0088                       No
+ Birmingham vs Liverpool  0.3601 0.7189   0.0267                       No
+    Birmingham vs London -1.4382 0.1508  -0.1065                       No
+Birmingham vs Manchester  0.9007 0.3680   0.0667                       No
+    Glasgow vs Liverpool  0.2437 0.8075   0.0180                       No
+       Glasgow vs London -1.5707 0.1167  -0.1163                       No
+   Glasgow vs Manchester  0.7885 0.4307   0.0584                       No
+     Liverpool vs London -1.8044 0.0716  -0.1336                       No
+ Liverpool vs Manchester  0.5409 0.5888   0.0400                       No
+    London vs Manchester  2.3529 0.0189   0.1742                       No
+
+=== PAIRWISE SEASON T-TESTS: Pollution_Index (Bonferroni alpha = 0.0083) ===
+            Pair  Mean A  Mean B       t      p  Cohen d Sig. (0.05) Sig. (Bonferroni)
+Winter vs Spring 22.7394 22.9977 -0.8694 0.3849  -0.0576          No                No
+Winter vs Summer 22.7394 22.3079  1.4909 0.1363   0.0989          No                No
+Winter vs Autumn 22.7394 22.9712 -0.8124 0.4168  -0.0540          No                No
+Spring vs Summer 22.9977 22.3079  2.3478 0.0191   0.1548         Yes                No
+Spring vs Autumn 22.9977 22.9712  0.0913 0.9273   0.0060          No                No
+Summer vs Autumn 22.3079 22.9712 -2.3528 0.0188  -0.1555         Yes                No
+
+=== PAIRWISE SEASON T-TESTS: Hospital_Admissions (Bonferroni alpha = 0.0083) ===
+            Pair  Mean A  Mean B       t      p  Cohen d Sig. (0.05) Sig. (Bonferroni)
+Winter vs Spring 14.1400 14.2217 -0.2579 0.7965  -0.0171          No                No
+Winter vs Summer 14.1400 13.4739  2.1742 0.0300   0.1443         Yes                No
+Winter vs Autumn 14.1400 13.9231  0.6816 0.4956   0.0453          No                No
+Spring vs Summer 14.2217 13.4739  2.4821 0.0132   0.1637         Yes                No
+Spring vs Autumn 14.2217 13.9231  0.9531 0.3408   0.0630          No                No
+Summer vs Autumn 13.4739 13.9231 -1.4840 0.1382  -0.0982          No                No
+
+=== PEARSON CORRELATIONS ===
+       Variable  r (Admissions)  p (Admissions)  r (per 100k)  p (per 100k)
+          PM2.5          0.2136          0.0000        0.1716        0.0000
+            NO2          0.4218          0.0000        0.3714        0.0000
+             O3          0.3568          0.0000        0.2987        0.0000
+Pollution_Index          0.5782          0.0000        0.4951        0.0000
+    Temperature         -0.0260          0.2675       -0.0081        0.7287
+       Humidity         -0.0121          0.6046       -0.0257        0.2733
+
+=== LINEAR REGRESSION (Hospital Admissions) ===
+Test R2: 0.360 | RMSE: 3.852 | MAE: 3.118
+5-fold CV R2: mean 0.337 (sd 0.051)
+        Feature  Coefficient
+          PM2.5       0.1933
+            NO2       0.1946
+             O3       0.2140
+    Temperature      -0.0071
+       Humidity      -0.0086
+   City_Glasgow      -0.1548
+ City_Liverpool       0.0163
+    City_London       0.3428
+City_Manchester       0.4782
+
+Model error by city (fairness check):
+            Mean_Residual    MAE   N
+City                                
+Birmingham          0.573  3.326  83
+Glasgow             0.759  2.929  66
+Liverpool          -0.019  3.347  79
+London              0.990  3.014  68
+Manchester         -0.859  2.887  69

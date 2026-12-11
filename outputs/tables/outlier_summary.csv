@@ -1,0 +1,7 @@
+Variable,Lower fence,Upper fence,Outliers,Action
+PM2.5,2.08,28.0,13,capped
+NO2,3.35,56.47,6,capped
+O3,3.81,46.13,11,capped
+Temperature,-15.4,65.0,0,capped
+Humidity,13.58,115.9,0,capped
+Hospital_Admissions,2.0,26.0,14,kept (genuine surge events)

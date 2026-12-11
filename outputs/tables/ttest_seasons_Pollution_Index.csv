@@ -1,0 +1,7 @@
+Pair,Mean A,Mean B,t,p,Cohen d,Sig. (0.05),Sig. (Bonferroni)
+Winter vs Spring,22.7394,22.9977,-0.8694,0.3849,-0.0576,No,No
+Winter vs Summer,22.7394,22.3079,1.4909,0.1363,0.0989,No,No
+Winter vs Autumn,22.7394,22.9712,-0.8124,0.4168,-0.054,No,No
+Spring vs Summer,22.9977,22.3079,2.3478,0.0191,0.1548,Yes,No
+Spring vs Autumn,22.9977,22.9712,0.0913,0.9273,0.006,No,No
+Summer vs Autumn,22.3079,22.9712,-2.3528,0.0188,-0.1555,Yes,No

@@ -1,0 +1,10 @@
+Feature,Coefficient
+PM2.5,0.1933
+NO2,0.1946
+O3,0.214
+Temperature,-0.0071
+Humidity,-0.0086
+City_Glasgow,-0.1548
+City_Liverpool,0.0163
+City_London,0.3428
+City_Manchester,0.4782
