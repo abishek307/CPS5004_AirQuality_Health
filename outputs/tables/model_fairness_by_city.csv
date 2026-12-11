@@ -1,0 +1,6 @@
+City,Mean_Residual,MAE,N
+Birmingham,0.573,3.326,83
+Glasgow,0.759,2.929,66
+Liverpool,-0.019,3.347,79
+London,0.99,3.014,68
+Manchester,-0.859,2.887,69

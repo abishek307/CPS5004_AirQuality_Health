@@ -1,0 +1,11 @@
+Pair,t,p,Cohen d,Significant (Bonferroni)
+Birmingham vs Glasgow,0.1191,0.9052,0.0088,No
+Birmingham vs Liverpool,0.3601,0.7189,0.0267,No
+Birmingham vs London,-1.4382,0.1508,-0.1065,No
+Birmingham vs Manchester,0.9007,0.368,0.0667,No
+Glasgow vs Liverpool,0.2437,0.8075,0.018,No
+Glasgow vs London,-1.5707,0.1167,-0.1163,No
+Glasgow vs Manchester,0.7885,0.4307,0.0584,No
+Liverpool vs London,-1.8044,0.0716,-0.1336,No
+Liverpool vs Manchester,0.5409,0.5888,0.04,No
+London vs Manchester,2.3529,0.0189,0.1742,No
